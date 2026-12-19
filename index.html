@@ -1,48 +1,22 @@
-<!doctype html>
-<html lang="pt-PT">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#13090d">
-<link rel="manifest" href="manifest.json">
-<title>FF XIT PRO</title>
-<style>
-:root{color-scheme:dark;--red:#ff343f;--bg:#100d10;--panel:#20171c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:620px;margin:auto;padding:20px 16px 40px}
-header{background:linear-gradient(140deg,#451018,#170b10);border:1px solid #6b202b;border-radius:22px;padding:22px;margin-bottom:16px}
-h1{color:var(--red);font-size:32px;margin:0 0 6px;letter-spacing:1px}small,.muted{color:#c6aeb4}
-nav{display:flex;gap:8px;margin:14px 0}nav button,.action{border:1px solid #71303a;background:#25151b;color:white;border-radius:12px;padding:12px;flex:1;font-weight:700}
-nav button.active,.action{background:#b91f31;border-color:#ff5360}
-section{background:var(--panel);border:1px solid #43242c;border-radius:18px;padding:18px;margin:12px 0}
-h2{font-size:19px;margin:0 0 14px}label{display:flex;justify-content:space-between;margin:16px 0 7px}
-input[type=range]{width:100%;accent-color:var(--red)}.value{color:#ff6872;font-weight:800}
-.target{height:180px;border-radius:14px;background:radial-gradient(circle,#3c111b,#160d12 65%);display:grid;place-items:center;margin:12px 0}
-.cross{width:62px;height:62px;border:2px solid var(--red);border-radius:50%;position:relative}
-.cross:before,.cross:after{content:"";position:absolute;background:var(--red);left:50%;top:50%;transform:translate(-50%,-50%)}
-.cross:before{width:90px;height:2px}.cross:after{height:90px;width:2px}
-button{cursor:pointer}footer{font-size:12px;color:#b9a7ac;line-height:1.5;margin-top:18px}
-</style>
-</head>
-<body><main>
-<header><h1>FF XIT PRO</h1><b>IPHONE 16 PLUS</b><p class="muted">Painel de treino e configuração</p></header>
-<nav><button class="active" data-tab="aim">Mira</button><button data-tab="sensi">Sensibilidade</button><button data-tab="hud">HUD</button></nav>
-<section id="aim"><h2>Treino de precisão</h2><p class="muted">Pratica acompanhar o alvo e fazer movimentos controlados. Este exercício não controla o Free Fire.</p><div class="target"><div class="cross"></div></div><button class="action" id="start">Começar exercício</button><p id="status" class="muted" aria-live="polite">Pronto para treinar.</p></section>
-<section id="sensi" hidden><h2>Sensibilidade de referência</h2>
-<div class="slider"><label>Geral <span class="value" id="gval">185</span></label><input id="general" type="range" min="0" max="200" value="185"></div>
-<div class="slider"><label>Ponto vermelho <span class="value" id="rval">180</span></label><input id="red" type="range" min="0" max="200" value="180"></div>
-<div class="slider"><label>Mira 2x <span class="value" id="x2val">170</span></label><input id="x2" type="range" min="0" max="200" value="170"></div>
-<div class="slider"><label>Mira 4x <span class="value" id="x4val">160</span></label><input id="x4" type="range" min="0" max="200" value="160"></div>
-</section>
-<section id="hud" hidden><h2>Referência de HUD</h2><label>Tamanho do botão <span class="value" id="hval">52%</span></label><input id="hudsize" type="range" min="20" max="100" value="52"><p class="muted">Usa este valor como referência ao ajustar o HUD manualmente nas definições do jogo.</p></section>
-<button class="action" id="copy">Copiar configurações</button>
-<footer>Ferramenta externa de treino. Não injeta código, não altera a memória nem modifica os ficheiros do Free Fire. Os valores são apenas referências e devem ser ajustados no próprio jogo.</footer>
-</main>
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#13090d"><title>FF XIT PRO 2.0</title><style>
+:root{--r:#ff3548;--bg:#100d10;--p:#21171d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:white;font:16px -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:620px;margin:auto;padding:16px}header,.panel{border:1px solid #572632;border-radius:18px;padding:17px;margin:12px 0;background:var(--p)}header{background:linear-gradient(145deg,#45101b,#170b10)}h1{color:var(--r);margin:0;font-size:30px}small,.hint{color:#c5adb4;font-size:13px;line-height:1.45}nav{display:flex;gap:7px;margin:14px 0}button{padding:12px;border:1px solid #69303b;border-radius:11px;background:#28171e;color:white;font-weight:bold;flex:1}button.active,.primary{background:#b91f35}h2{font-size:19px;margin:0 0 12px}#arena{height:300px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse,#3a1721,#130d12 75%);border:1px solid #66303c;touch-action:none}#target{position:absolute;width:52px;height:52px;left:50%;top:68%;transform:translate(-50%,-50%);border:3px solid #ff5969;border-radius:50%;box-shadow:0 0 18px #ff354866;display:grid;place-items:center;touch-action:none}#target:after{content:"";width:12px;height:12px;background:#ff3548;border-radius:50%}.stats{display:flex;gap:8px;margin-top:10px}.stat{flex:1;background:#160f13;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;color:#ff6574;font-size:20px}label{display:flex;justify-content:space-between;margin:14px 0 6px}input[type=range]{width:100%;accent-color:var(--r)}.val{color:#ff6877;font-weight:bold}.hidden{display:none}.full{width:100%;margin-top:10px}.note{font-size:12px;color:#b9a7ad;line-height:1.5}
+</style></head><body><main><header><h1>FF XIT PRO 2.0</h1><b>FREE FIRE MAX · IPHONE 16 PLUS</b><p class="hint">Treino de arrasto + perfis de configuração</p></header>
+<nav><button class="active" data-page="train">Treino</button><button data-page="sensi">Sensibilidade</button><button data-page="hud">HUD</button></nav>
+<section id="train" class="panel"><h2>Treino de puxada vertical</h2><p class="hint">Toca no alvo e arrasta-o para cima. Mede o movimento do dedo; não controla a mira do Free Fire.</p><div id="arena"><div id="target"></div></div><div class="stats"><div class="stat">Acertos<b id="hits">0</b></div><div class="stat">Tentativas<b id="tries">0</b></div><div class="stat">Precisão<b id="acc">0%</b></div></div><button class="primary full" id="reset">Reiniciar treino</button><p class="hint" id="feedback">Toca no alvo e arrasta para cima.</p></section>
+<section id="sensi" class="panel hidden"><h2>Perfil de sensibilidade</h2><p class="hint">Valores de referência para introduzires manualmente no jogo.</p><div id="sliders"></div><button class="primary full" id="copy">Copiar perfil</button></section>
+<section id="hud" class="panel hidden"><h2>HUD · 2 dedos</h2><label>Tamanho do botão disparo <span class="val" id="hv">55%</span></label><input id="h" type="range" min="25" max="100" value="55"><div style="height:150px;background:#151015;border-radius:12px;margin-top:12px;position:relative"><span class="hint" style="padding:10px;display:block">Pré-visualização</span><div id="fire" style="position:absolute;right:22px;bottom:20px;width:55px;height:55px;border-radius:50%;border:2px solid #ff5969;background:#9f2636aa;display:grid;place-items:center;font-size:11px">FIRE</div><div style="position:absolute;left:20px;bottom:20px;width:65px;height:65px;border:1px solid #aaa8;border-radius:50%;display:grid;place-items:center;font-size:11px">MOVE</div></div><p class="note">Ajusta o HUD real manualmente no editor do jogo.</p></section>
+<p class="note">Ferramenta externa. Não injeta código, não altera a memória/ficheiros do jogo e não oferece mira automática.</p></main>
 <script>
-const tabs=[...document.querySelectorAll('nav button')];
-tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));['aim','sensi','hud'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)}));
-document.getElementById('start').onclick=()=>{document.getElementById('status').textContent='Exercício iniciado: acompanha o alvo e pratica movimentos suaves.'};
-[['general','gval'],['red','rval'],['x2','x2val'],['x4','x4val'],['hudsize','hval']].forEach(([a,b])=>document.getElementById(a).addEventListener('input',e=>document.getElementById(b).textContent=e.target.value+(a==='hudsize'?'%':'')));
-document.getElementById('copy').onclick=async()=>{let s=['FF XIT PRO','Geral: '+general.value,'Ponto vermelho: '+red.value,'Mira 2x: '+x2.value,'Mira 4x: '+x4.value,'HUD: '+hudsize.value+'%'].join('\\n');try{await navigator.clipboard.writeText(s);alert('Configurações copiadas!')}catch(e){alert(s)}};
-if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['train','sensi','hud'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.page))});
+let hits=0,tries=0,drag=false,prevY=0,distance=0;const target=document.getElementById('target'),arena=document.getElementById('arena');
+function stats(){hitsEl.textContent=hits;triesEl.textContent=tries;acc.textContent=(tries?Math.round(hits/tries*100):0)+'%'}const hitsEl=document.getElementById('hits');
+target.onpointerdown=e=>{drag=true;prevY=e.clientY;distance=0;target.setPointerCapture(e.pointerId);e.preventDefault()};
+target.onpointermove=e=>{if(!drag)return;let d=prevY-e.clientY;distance+=Math.max(0,d);let r=arena.getBoundingClientRect();target.style.top=Math.max(26,Math.min(r.height-26,e.clientY-r.top))+'px';prevY=e.clientY};
+function finish(){if(!drag)return;drag=false;tries++;if(distance>45){hits++;feedback.textContent='Bom arrasto! Repete com um movimento controlado.'}else feedback.textContent='Arrasto curto. Experimenta um movimento mais longo para cima.';stats();target.style.left=(20+Math.random()*60)+'%';target.style.top=(35+Math.random()*48)+'%'}target.onpointerup=finish;target.onpointercancel=finish;
+reset.onclick=()=>{hits=0;tries=0;stats();feedback.textContent='Treino reiniciado.';target.style.left='50%';target.style.top='68%'};
+const defs=[['Geral','g',185],['Ponto vermelho','r',180],['Mira 2x','x2',170],['Mira 4x','x4',160],['Olhadinha','o',180]];
+sliders.innerHTML=defs.map(([n,id,v])=>`<label>${n} <span class="val" id="${id}v">${v}</span></label><input id="${id}" type="range" min="0" max="200" value="${v}">`).join('');
+defs.forEach(([n,id])=>document.getElementById(id).oninput=e=>document.getElementById(id+'v').textContent=e.target.value);
+h.oninput=e=>{hv.textContent=e.target.value+'%';fire.style.width=fire.style.height=(25+e.target.value*.55)+'px'};
+copy.onclick=async()=>{let s=defs.map(([n,id])=>n+': '+document.getElementById(id).value).join('\n')+'\nBotão disparo: '+h.value+'%';try{await navigator.clipboard.writeText(s);alert('Perfil copiado!')}catch(e){alert(s)}};
 </script></body></html>
